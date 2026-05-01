@@ -2,13 +2,12 @@
 #include <fcntl.h>
 #include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
 #define ulong unsigned long
 
-#define MAX_CPU_COUNT 128
+#define MAX_CPUS 128
 
 static struct cpu_stats {
   short cpu_id;
@@ -21,8 +20,12 @@ static struct cpu_stats {
   ulong softirq;
 } cpu_stats = {0};
 
-static ulong prev_total[MAX_CPU_COUNT] = {0};
-static ulong prev_idle[MAX_CPU_COUNT] = {0};
+static ulong prev_total[MAX_CPUS] = {0};
+
+static ulong prev_idle[MAX_CPUS] = {0};
+
+ulong global_total_cpu;
+ulong global_prev_total_cpu;
 
 bool parse_cpu_stats(char *buf) {
   // cpu  4705 150 2260 105000 120 0 80 0
@@ -71,6 +74,11 @@ bool parse_cpu_stats(char *buf) {
   else
     printf("CPU%d: %.2f%%\n", cpu_stats.cpu_id, cpu_usage * 100.0);
 
+  if (cpu_stats.cpu_id == -1) {
+    global_prev_total_cpu = global_total_cpu;
+    global_total_cpu = total;
+  }
+
   return true;
 }
 
@@ -86,7 +94,6 @@ void read_cpu_stats() {
 
   while (fgets(buf, sizeof(buf), fp)) {
     parse_cpu_stats(buf);
-    fflush(stdout);
   }
 
   fclose(fp);
