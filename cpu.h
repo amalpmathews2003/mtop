@@ -1,6 +1,6 @@
 #pragma once
 
-#define ulong unsigned long
+typedef unsigned long ulong;
 
 void read_cpu_stats();
 

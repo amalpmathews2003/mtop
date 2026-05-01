@@ -5,20 +5,12 @@
 #include <string.h>
 #include <unistd.h>
 
-#define ulong unsigned long
+typedef unsigned long ulong;
 #define MAX_PROCESSES 4096 * 100
 
 void parse_process(int pid);
 
-struct proc_info {
-  int pid;
-  char name[64];
-  char state;
-  ulong utime;
-  ulong stime;
-  double cpu_usage;
-  ulong memory;
-};
+
 
 static struct proc_info proc_list[MAX_PROCESSES] = {0};
 static ulong prev_proc_time[MAX_PROCESSES] = {0};
@@ -63,8 +55,8 @@ void scan_proc_folder() {
   qsort(proc_list, proc_count, sizeof(struct proc_info), compare);
 
   for (int i = 0; i < 20 && i < proc_count; i++) {
-    printf("pid: %d, name: %s, cpu: %.2f, memory: %lu\n", proc_list[i].pid,
-           proc_list[i].name, proc_list[i].cpu_usage, proc_list[i].memory);
+    // printf("pid: %d, name: %s, cpu: %.2f, memory: %lu\n", proc_list[i].pid,
+    //        proc_list[i].name, proc_list[i].cpu_usage, proc_list[i].memory);
   }
 }
 
@@ -151,4 +143,13 @@ void parse_process(int pid) {
   // printf("pid: %d, name: %s, cpu: %.2f, memory: %lu\n", proc->pid,
   // proc->name,
   //        proc->cpu_usage, proc->memory);
+}
+
+
+struct proc_info *get_proc_list() {
+    return proc_list;
+}
+
+int get_proc_count() {
+    return proc_count;
 }

@@ -5,7 +5,7 @@
 #include <string.h>
 #include <unistd.h>
 
-#define ulong unsigned long
+typedef unsigned long ulong;
 
 #define MAX_CPUS 128
 
@@ -69,10 +69,10 @@ bool parse_cpu_stats(char *buf) {
   prev_total[idx] = total;
   prev_idle[idx] = idle;
 
-  if (cpu_stats.cpu_id == -1)
-    printf("CPU (total): %.2f%%\n", cpu_usage * 100.0);
-  else
-    printf("CPU%d: %.2f%%\n", cpu_stats.cpu_id, cpu_usage * 100.0);
+  // if (cpu_stats.cpu_id == -1)
+  //   printf("CPU (total): %.2f%%\n", cpu_usage * 100.0);
+  // else
+  //   printf("CPU%d: %.2f%%\n", cpu_stats.cpu_id, cpu_usage * 100.0);
 
   if (cpu_stats.cpu_id == -1) {
     global_prev_total_cpu = global_total_cpu;
